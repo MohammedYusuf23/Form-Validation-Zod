@@ -1,0 +1,49 @@
+import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+
+type LoginType = {
+  email: string;
+  password: string;
+};
+
+export default function LoginForm() {
+  const { register, handleSubmit } = useForm<LoginType>();
+  const navigate = useNavigate();
+
+  const onSubmit = (data: LoginType) => {
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+
+    const validUser = users.find(
+      (user: LoginType) =>
+        user.email === data.email && user.password === data.password
+    );
+
+    if (validUser) {
+      alert('Login successful');
+      navigate('/home'); // redirect to homepage
+    } else {
+      // check if email exists
+      const userExists = users.find((user: LoginType) => user.email === data.email);
+
+      if (!userExists) {
+        alert('User not found. Please sign up.');
+      } else {
+        alert('Incorrect password');
+      }
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <h1>Login</h1>
+      
+      <label htmlFor="email">Email</label>
+      <input type="email" placeholder="Email" {...register('email')} />
+
+      <label htmlFor='password'>Password</label>
+      <input type="password" placeholder="Password" {...register('password')} />
+
+      <button>Login</button>
+    </form>
+  );
+}
