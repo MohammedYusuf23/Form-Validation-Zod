@@ -2,7 +2,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import './SignupForm.css';
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 export default function Practice() {
     const schema = z.object({
@@ -32,6 +32,8 @@ export default function Practice() {
     resolver: zodResolver(schema),
   });
 
+  const navigate = useNavigate()
+
   const submit = (data: formType) => {
     // remove confirm password before saving
     const userData = {
@@ -58,6 +60,7 @@ export default function Practice() {
     localStorage.setItem('users', JSON.stringify(existingUsers));
 
     alert('Signup successful!');
+    navigate('/login')
     reset();
   };
   return (
