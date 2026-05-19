@@ -7,11 +7,11 @@ type LoginType = {
 };
 
 export default function LoginForm() {
-  const { register, handleSubmit } = useForm<LoginType>();
+  const { register, handleSubmit, reset } = useForm<LoginType>();
   const navigate = useNavigate();
 
   const onSubmit = (data: LoginType) => {
-    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const users = JSON.parse(localStorage.getItem('users') || '[]').filter(Boolean);
 
     const validUser = users.find(
       (user: LoginType) =>
@@ -30,6 +30,7 @@ export default function LoginForm() {
       } else {
         alert('Incorrect password');
       }
+      reset();
     }
   };
 
