@@ -19,6 +19,9 @@ export default function LoginForm() {
     );
 
     if (validUser) {
+      // ✅ Save logged-in user
+      localStorage.setItem('currentUser', JSON.stringify(validUser));
+      
       alert('Login successful');
       navigate('/home'); // redirect to homepage
     } else {
