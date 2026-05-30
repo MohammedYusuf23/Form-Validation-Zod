@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://yusufchota.github.io/Form-Validation-Zod/",
+  "homepage": "https://mohammedyusuf23.github.io/",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
