@@ -1,0 +1,17 @@
+{
+  "users": [
+    {
+      "username": "yusuf",
+      "email": "yusufchota7@gmail.com",
+      "password": "yusuf",
+      "id": "Cj_aUZmItdY"
+    },
+    {
+      "username": "yusuf",
+      "email": "yusufchota@gmail.com",
+      "password": "yusuf@2315",
+      "id": "-ciDKvBLpro"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
